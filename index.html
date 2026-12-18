@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ht">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="PARABOL TD — MEET PEOPLE">
+  <title>PARABOL TD — MEET PEOPLE</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080b12;--panel:#111827;--line:#273449;--text:#f5f7fb;--muted:#aab5c5;--glow:#8b5cf6;--cyan:#39d7e8}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at 50% 0%,#29204b 0%,transparent 42%),var(--bg);color:var(--text);min-height:100vh}
+    .wrap{width:min(100% - 32px,980px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff18}
+    .brand{font-weight:900;letter-spacing:.12em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em;margin-top:3px}
+    select{background:#151d2b;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px}
+    main{text-align:center;padding:72px 0 54px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.24em;font-weight:800}
+    h1{font-size:clamp(38px,8vw,76px);line-height:1.02;margin:18px 0;background:linear-gradient(100deg,#fff,#c4b5fd 55%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{color:var(--muted);font-size:clamp(15px,2.5vw,19px);max-width:650px;margin:0 auto 30px;line-height:1.7}
+    .quote{font-style:italic;color:#d7d4e7;margin:26px auto 8px;max-width:680px}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left;margin:34px auto;max-width:720px}
+    .card{border:1px solid var(--line);background:linear-gradient(145deg,#151c2b,#0d121d);border-radius:18px;padding:24px;box-shadow:0 0 35px #8b5cf612}
+    .card h2{margin:0 0 8px;font-size:21px}.card p{color:var(--muted);line-height:1.55;font-size:14px;min-height:66px}
+    .btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(100deg,var(--glow),#2563eb);color:white;font-weight:750;text-decoration:none;cursor:pointer}
+    .note{font-size:12px;color:var(--muted);max-width:680px;margin:18px auto}
+    footer{border-top:1px solid #ffffff18;padding:25px 0 35px;color:var(--muted);font-size:13px;text-align:center}
+    footer strong{color:var(--text)}.social{display:flex;justify-content:center;gap:18px;margin:16px 0}.social a{color:#c4b5fd;text-decoration:none}
+    @media(max-width:620px){main{padding-top:52px}.cards{grid-template-columns:1fr}.card p{min-height:0}.top{gap:10px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">PARABOL TD<small>MEET PEOPLE</small></div>
+      <label>
+        <span class="sr-only" style="position:absolute;left:-9999px">Language</span>
+        <select id="language" aria-label="Choose language">
+          <option value="ht">Kreyòl</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <div class="eyebrow">WELCOME TO OUR PLATFORM</div>
+      <h1>PARABOL TD<br>MEET PEOPLE</h1>
+      <p class="sub" id="intro">Yon espas pou dekouvri kominote a, aprann konnen moun, epi patisipe nan aktivite platfòm lan.</p>
+      <div class="quote">« On reconnaît l'arbre par ses fruits, mais pas par ses feuilles. »</div>
+      <p class="sub" id="invite">Enskri pou dekouvri epi rekonèt vrè valè platfòm sa a.</p>
+      <section class="cards" aria-label="Choose your space">
+        <article class="card">
+          <h2 id="minorTitle">Espas minè (0–17 an)</h2>
+          <p id="minorText">Espas apa pou jèn yo, avèk pwoteksyon vi prive ak verifikasyon sekirite.</p>
+          <a class="btn" href="#safety" id="minorBtn">Dekouvri espas la</a>
+        </article>
+        <article class="card">
+          <h2 id="adultTitle">Espas majè (18+)</h2>
+          <p id="adultText">Espas apa pou granmoun. Aksè a ap disponib sèlman apre verifikasyon laj ak apwobasyon.</p>
+          <a class="btn" href="#safety" id="adultBtn">Dekouvri espas la</a>
+        </article>
+      </section>
+      <p class="note" id="safety">Sa a se premye paj prezantasyon an. Enskripsyon, verifikasyon imèl/WhatsApp, apwobasyon ak bazdone poko aktive. Pa antre enfòmasyon pèsonèl sou paj sa a.</p>
+    </main>
+    <footer>
+      <div><strong>Pwopriyetè:</strong> PARABOL TD</div>
+      <div><strong>Administratè:</strong> 𝑫𝑨𝑫𝑶𝑼 ᵀᴹ · 𝑹𝑶𝑶𝑺10𝑿 𝐓𝐃</div>
+      <div><strong>Siyati platfòm lan:</strong> DELVA</div>
+      <nav class="social" aria-label="Social links"><a href="#" aria-label="TikTok">TikTok</a><a href="#" aria-label="YouTube">YouTube</a><a href="#" aria-label="Facebook">Facebook</a></nav>
+      <div>© <span id="year"></span> PARABOL TD — MEET PEOPLE</div>
+    </footer>
+  </div>
+  <script>
+    const copy = {
+      ht:{intro:"Yon espas pou dekouvri kominote a, aprann konnen moun, epi patisipe nan aktivite platfòm lan.",invite:"Enskri pou dekouvri epi rekonèt vrè valè platfòm sa a.",minorTitle:"Espas minè (0–17 an)",minorText:"Espas apa pou jèn yo, avèk pwoteksyon vi prive ak verifikasyon sekirite.",minorBtn:"Dekouvri espas la",adultTitle:"Espas majè (18+)",adultText:"Espas apa pou granmoun. Aksè a ap disponib sèlman apre verifikasyon laj ak apwobasyon.",adultBtn:"Dekouvri espas la",safety:"Sa a se premye paj prezantasyon an. Enskripsyon, verifikasyon imèl/WhatsApp, apwobasyon ak bazdone poko aktive. Pa antre enfòmasyon pèsonèl sou paj sa a."},
+      fr:{intro:"Un espace pour découvrir la communauté, faire connaissance et participer aux activités de la plateforme.",invite:"Inscrivez-vous pour découvrir la véritable valeur de cette plateforme.",minorTitle:"Espace mineurs (0–17 ans)",minorText:"Un espace séparé pour les jeunes, avec protection de la vie privée et contrôles de sécurité.",minorBtn:"Découvrir l’espace",adultTitle:"Espace majeurs (18+)",adultText:"Un espace séparé pour adultes, accessible après vérification de l’âge et approbation.",adultBtn:"Découvrir l’espace",safety:"Ceci est la première page de présentation. L’inscription, les vérifications e-mail/WhatsApp, l’approbation et la base de données ne sont pas encore activées. N’entrez pas de données personnelles ici."},
+      en:{intro:"A place to discover the community, meet people and take part in platform activities.",invite:"Sign up to discover the true value of this platform.",minorTitle:"Youth space (ages 0–17)",minorText:"A separate space for young people, with privacy protections and safety checks.",minorBtn:"Explore this space",adultTitle:"Adult space (18+)",adultText:"A separate space for adults, available only after age checks and approval.",adultBtn:"Explore this space",safety:"This is the first presentation page. Registration, email/WhatsApp verification, approval and the database are not active yet. Do not enter personal information here."},
+      es:{intro:"Un espacio para descubrir la comunidad, conocer personas y participar en las actividades de la plataforma.",invite:"Regístrate para descubrir el verdadero valor de esta plataforma.",minorTitle:"Espacio juvenil (0–17 años)",minorText:"Un espacio separado para jóvenes, con protección de privacidad y controles de seguridad.",minorBtn:"Descubrir el espacio",adultTitle:"Espacio para adultos (18+)",adultText:"Un espacio separado para adultos, disponible después de verificar la edad y aprobar el acceso.",adultBtn:"Descubrir el espacio",safety:"Esta es la primera página de presentación. El registro, la verificación por correo/WhatsApp, la aprobación y la base de datos aún no están activos. No introduzcas datos personales aquí."}
+    };
+    document.getElementById("language").addEventListener("change",e=>{const t=copy[e.target.value];for(const id in t)document.getElementById(id).textContent=t[id]});
+    document.getElementById("year").textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
