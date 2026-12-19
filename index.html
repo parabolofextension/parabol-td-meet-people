@@ -184,7 +184,6 @@
     }
     .status-box.error { border-color: rgba(225, 29, 72, 0.65); background: rgba(225, 29, 72, 0.14); }
 
-    /* Alèt sekou apre tantativ ki pa bon */
     .help-alert {
       display: none;
       margin-top: 14px;
@@ -209,6 +208,15 @@
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 18px; }
     .stat { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); text-align: center; }
     .stat strong { display: block; font-size: 22px; }
+
+    .wa-links-editor {
+      display: none;
+      margin: 0 0 16px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(57, 215, 232, 0.35);
+      background: rgba(13, 18, 29, 0.9);
+    }
 
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .filters { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -415,6 +423,25 @@
           <div class="stat"><span style="font-size:12px;color:var(--muted);">Rejte</span><strong id="cntRejected">0</strong></div>
         </div>
 
+        <div id="waLinksEditor" class="wa-links-editor">
+          <div style="font-size:13px;font-weight:800;color:var(--cyan);margin-bottom:8px;">
+            ⚙️ Modifye Lyen Chèn & Gwoup WhatsApp (Pwopriyetè)
+          </div>
+          <label for="cfgChannelUrl" style="margin-top:6px;">Lyen Chèn WhatsApp (PARABOL TD - MEET PEOPLE)</label>
+          <input id="cfgChannelUrl" type="url" placeholder="https://whatsapp.com/channel/...">
+
+          <label for="cfgMinorUrl" style="margin-top:8px;">Lyen Gwoup MINOR (0–17)</label>
+          <input id="cfgMinorUrl" type="url" placeholder="https://chat.whatsapp.com/...">
+
+          <label for="cfgAdultUrl" style="margin-top:8px;">Lyen Gwoup ADULT (18+)</label>
+          <input id="cfgAdultUrl" type="url" placeholder="https://chat.whatsapp.com/...">
+
+          <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-sm approve" id="saveWaLinksBtn">Anrejistre lyen yo</button>
+            <span id="waLinksSavedMsg" style="font-size:12px;color:#4ade80;"></span>
+          </div>
+        </div>
+
         <div class="toolbar">
           <div class="filters">
             <button type="button" class="pill-btn active" data-filter="all">Tout</button>
@@ -434,30 +461,4 @@
       <div class="admin-contacts" id="adminContacts"></div>
       <div class="credits">
         <div>👑 Pwopriyetè (Propriétaire): <strong>𝐏𝐀𝐑𝐀𝐁𝐎𝐋 𝐓𝐃</strong></div>
-        <div>🛡️ Administratè yo (Admins): <strong>𝑫𝑨𝑫𝑶𝑼 ᵀᴹ — 𝑹𝑶𝑶𝑺10𝑿 𝐓𝐃</strong></div>
-        <div>©wner — <strong>𝐏𝐀𝐑𝐀𝐁𝐎𝐋 𝐓𝐃</strong></div>
-        <div class="sig-center"><strong>𝐃𝐄𝐋𝐕𝐀</strong></div>
-      </div>
-    </footer>
-  </div>
-
-  <div class="modal-backdrop" id="editLinkModal">
-    <div class="modal-card">
-      <h3 style="margin:0 0 8px;">Modifye lyen kont lan</h3>
-      <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Logo a ak non kont lan ap chanje otomatikman.</p>
-      <input id="modalLinkInput" type="url" placeholder="https://www.tiktok.com/@...">
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
-        <button type="button" class="pill-btn" id="cancelLinkBtn">Anile</button>
-        <button type="button" class="btn-sm approve" id="saveLinkBtn">Anrejistre</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast-stack" id="toastStack"></div>
-
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-    const SUPABASE_URL = 'https://hgpdgrsdtjlivwrjvthv.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhncGRncnNkdGpsaXZXcmp2dGh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAwODQ3MTIsImV4cCI6MjA4NTY2MDcxMn0.48o5U07j5u-rO6_h7T5q9o3v1x2z4c6b8n0m2p4q6r8';
-    const supabase 
+        <div>🛡️ Administratè yo (Admins): <strong>𝑫𝑨𝑫𝑶𝑼 ᵀᴹ — 𝑹𝑶𝑶𝑺10𝑿 𝐓𝐃</stron
