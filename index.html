@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b12">
+  <meta name="theme-color" content="#050811">
   <title>PARABOL TD - MEET PEOPLE — Enskri & Admin</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #080b12;
-      --line: rgba(255, 255, 255, 0.14);
-      --text: #f5f7fb;
-      --muted: #a6b5d5;
-      --accent: #22c55e;
-      --danger: #e11d48;
-      --cyan: #39d7e8;
-      --wait: #f59e0b;
+      --bg: #050811;
+      --black: #030408;
+      --blue: #1d4ed8;
+      --blue-deep: #0b1d4a;
+      --red: #dc2626;
+      --white: #ffffff;
+      --sky: #38bdf8;
+      --line: rgba(255, 255, 255, 0.22);
+      --text: #ffffff;
+      --muted: #dbeafe;
     }
 
     * { box-sizing: border-box; }
@@ -24,38 +26,38 @@
       margin: 0;
       min-height: 100vh;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(ellipse at 50% 0%, #29204b 0%, transparent 45%), var(--bg);
+      background:
+        radial-gradient(circle at 18% 10%, rgba(29, 78, 216, 0.28), transparent 42%),
+        radial-gradient(circle at 82% 14%, rgba(220, 38, 38, 0.22), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.16), transparent 50%),
+        var(--bg);
       color: var(--text);
       padding: 24px 16px 56px;
       overflow-x: hidden;
     }
 
-    .live-bg {
-      display: none;
-      position: fixed;
-      inset: -12%;
-      z-index: -2;
-      background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      animation: liveMotion 26s ease-in-out infinite alternate;
-      filter: saturate(1.25) contrast(1.08);
-    }
-
-    .live-overlay {
-      display: none;
+    .positive-live-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(circle at 50% 10%, rgba(109, 74, 255, 0.28), rgba(7, 10, 17, 0.88) 70%);
-      backdrop-filter: blur(3px);
+      pointer-events: none;
+      overflow: hidden;
     }
 
-    body.admin-mode .live-bg,
-    body.admin-mode .live-overlay { display: block; }
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(55px);
+      opacity: 0.42;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb.one { width: 320px; height: 320px; top: -80px; left: -60px; background: var(--blue); }
+    .orb.two { width: 280px; height: 280px; top: 22%; right: -70px; background: var(--red); animation-delay: -5s; }
+    .orb.three { width: 260px; height: 260px; bottom: -90px; left: 30%; background: var(--sky); animation-delay: -9s; }
 
-    @keyframes liveMotion {
-      0% { transform: scale(1) translate3d(0, 0, 0); }
-      50% { transform: scale(1.1) translate3d(-2%, 1.5%, 0); }
-      100% { transform: scale(1.06) translate3d(2%, -1.5%, 0); }
+    @keyframes floatOrb {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(24px, -22px, 0) scale(1.12); }
     }
 
     .wrap { max-width: 920px; margin: 0 auto; }
@@ -71,41 +73,69 @@
     }
 
     .pill-btn {
-      color: var(--text);
+      color: var(--white);
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
       padding: 8px 13px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(16, 21, 34, 0.82);
+      background: rgba(5, 8, 17, 0.9);
       cursor: pointer;
     }
 
-    .pill-btn.active { border-color: var(--cyan); color: var(--cyan); }
+    .pill-btn.active { border-color: var(--sky); color: var(--sky); }
 
     .panel {
-      border: 1px solid rgba(225, 29, 72, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 20px;
       padding: 22px;
-      background: linear-gradient(160deg, rgba(18, 23, 34, 0.94), rgba(9, 12, 18, 0.94));
-      box-shadow: 0 0 35px rgba(225, 29, 72, 0.12);
+      background: linear-gradient(160deg, rgba(11, 29, 74, 0.55), rgba(3, 4, 8, 0.96));
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.55);
     }
 
-    body.admin-mode .panel {
-      border-color: var(--line);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    h1, h2 { margin: 0 0 6px; text-align: center; color: var(--white); }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 13px; text-align: center; }
+
+    .live-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: rgba(29, 78, 216, 0.22);
+      margin-bottom: 12px;
+      font-size: 12px;
     }
 
-    h1, h2 { margin: 0 0 6px; text-align: center; }
-    .sub { margin: 0 0 20px; color: var(--muted); font-size: 13px; text-align: center; }
+    .rules-box {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(3, 4, 8, 0.9);
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .rules-box strong { color: var(--sky); }
+    .rules-box ol { margin: 8px 0 0 18px; padding: 0; }
+    .rules-box li { margin-bottom: 6px; color: var(--white); }
+
+    .choice-box {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(5, 8, 17, 0.9);
+      margin-bottom: 12px;
+    }
 
     label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      margin: 14px 0 6px;
-      color: #dbe6ff;
+      margin: 13px 0 6px;
+      color: var(--white);
     }
 
     input, select {
@@ -113,8 +143,8 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: #0d121d;
-      color: var(--text);
+      background: var(--black);
+      color: var(--white);
       font-size: 15px;
     }
 
@@ -124,28 +154,57 @@
       padding: 12px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: #121826;
-      color: var(--text);
+      background: var(--blue-deep);
+      color: var(--white);
       font-weight: 700;
       cursor: pointer;
     }
 
-    .choice-btn.active-sex { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
-    .choice-btn.active-age { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-
-    .verify-card {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(57, 215, 232, 0.35);
-      background: rgba(16, 21, 34, 0.85);
+    .choice-btn.active-sex {
+      border-color: var(--red);
+      box-shadow: 0 0 0 1px var(--red);
+      background: rgba(220, 38, 38, 0.35);
     }
 
-    .link-toggle { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #dbe6ff; margin-bottom: 10px; }
-    .link-toggle input { width: auto; margin-top: 2px; }
+    .choice-btn.active-age {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 1px var(--sky);
+      background: rgba(29, 78, 216, 0.55);
+    }
+
+    .diagonal-photo-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(3, 4, 8, 0.96), rgba(29, 78, 216, 0.38));
+      clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%);
+    }
+
+    .diagonal-photo-inner { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+    .photo-preview {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border: 2px solid var(--sky);
+      clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
+      display: none;
+      background: var(--black);
+    }
+
+    .verify-modal-card {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      background: rgba(5, 8, 17, 0.96);
+      display: none;
+    }
+    .verify-modal-card.open { display: block; }
 
     .otp-row { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
-    .otp-input { flex: 1 1 120px; letter-spacing: 0.35em; text-align: center; font-weight: 800; font-size: 18px; }
+    .otp-input { flex: 1 1 140px; letter-spacing: 0.25em; text-align: center; font-weight: 800; font-size: 17px; }
 
     .btn-sm {
       padding: 10px 13px;
@@ -160,139 +219,143 @@
       gap: 6px;
     }
 
-    .btn-wa { background: #25d366; color: #06130b; }
-    .btn-check { background: #4f86f7; color: #fff; }
-    .badge-ok { color: #4ade80; font-size: 12px; font-weight: 700; margin-top: 6px; }
-    .badge-warn { color: #facc15; font-size: 12px; margin-top: 6px; }
+    .btn-wa { background: var(--sky); color: var(--black); }
+    .btn-check { background: var(--blue); color: var(--white); }
+    .badge-ok { color: var(--sky); font-size: 12px; font-weight: 700; margin-top: 6px; }
+    .badge-warn { color: var(--white); font-size: 12px; margin-top: 6px; }
 
     .agree {
-      display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; padding: 12px;
-      border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); font-size: 13px;
+      display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 16px; padding: 12px;
+      border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.05); font-size: 13px;
     }
     .agree input { width: auto; margin-top: 2px; }
 
     .submit-btn {
       width: 100%; padding: 14px; border: 0; border-radius: 14px;
-      background: linear-gradient(90deg, #16a34a, #22c55e); color: #051109;
+      background: linear-gradient(90deg, var(--blue), var(--sky)); color: var(--black);
       font-size: 16px; font-weight: 800; cursor: pointer;
     }
-    .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .status-box {
       margin-top: 16px; padding: 14px; border-radius: 14px;
-      border: 1px solid rgba(34, 197, 94, 0.45); background: rgba(22, 163, 74, 0.12); display: none;
+      border: 1px solid rgba(56, 189, 248, 0.55); background: rgba(29, 78, 216, 0.25); display: none;
     }
-    .status-box.error { border-color: rgba(225, 29, 72, 0.65); background: rgba(225, 29, 72, 0.14); }
-
-    .help-alert {
-      display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid #f59e0b;
-      background: rgba(245, 158, 11, 0.14);
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.25);
-      animation: alertPulse 1.6s ease-in-out infinite alternate;
-      font-size: 13px;
-      line-height: 1.55;
-    }
-    .help-alert.show { display: block; }
-
-    @keyframes alertPulse {
-      from { transform: translateX(0); border-color: #f59e0b; }
-      to { transform: translateX(2px); border-color: #fb7185; }
-    }
-
-    .help-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .status-box.error { border-color: rgba(220, 38, 38, 0.8); background: rgba(220, 38, 38, 0.22); }
 
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 18px; }
-    .stat { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); text-align: center; }
-    .stat strong { display: block; font-size: 22px; }
+    .stat { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.05); text-align: center; }
+    .stat strong { display: block; font-size: 22px; color: var(--white); }
 
-    .wa-links-editor {
+    .wa-links-editor, .staff-panel {
       display: none;
       margin: 0 0 16px;
       padding: 14px;
       border-radius: 14px;
-      border: 1px solid rgba(57, 215, 232, 0.35);
-      background: rgba(13, 18, 29, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(5, 8, 17, 0.92);
     }
+
+    .staff-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px;
+    }
+    .staff-row:first-of-type { border-top: 0; }
 
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .filters { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .member-card {
       border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px;
-      background: rgba(18, 24, 38, 0.86); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center;
+      background: rgba(11, 29, 74, 0.4); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center;
     }
 
     .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-left: 6px; }
-    .pending { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-    .approved { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
-    .rejected { background: rgba(239, 68, 68, 0.2); color: #f87171; }
-    .admin-tag { display: inline-block; margin-top: 6px; font-size: 11px; color: var(--cyan); font-weight: 700; }
+    .pending { background: rgba(56, 189, 248, 0.25); color: var(--sky); }
+    .approved { background: rgba(29, 78, 216, 0.45); color: var(--white); border: 1px solid var(--sky); }
+    .rejected { background: rgba(220, 38, 38, 0.35); color: var(--white); border: 1px solid var(--red); }
+    .admin-tag { display: inline-block; margin-top: 6px; font-size: 11px; color: var(--sky); font-weight: 700; }
 
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .approve { background: var(--accent); color: #051109; border: 0; }
-    .reject { background: #ef4444; color: #fff; border: 0; }
-    .wait-btn { background: var(--wait); color: #150e02; border: 0; }
+    .approve { background: var(--sky); color: var(--black); border: 0; }
+    .reject { background: var(--red); color: var(--white); border: 0; }
+    .wait-btn { background: var(--blue); color: var(--white); border: 0; }
 
     .toast-stack {
       position: fixed; right: 16px; bottom: 16px; z-index: 60;
       display: flex; flex-direction: column; gap: 10px; width: min(92vw, 390px);
     }
     .toast {
-      border: 1px solid rgba(57, 215, 232, 0.55); border-radius: 16px; padding: 14px;
-      background: rgba(11, 16, 28, 0.96); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55); font-size: 13px;
+      border: 1px solid rgba(56, 189, 248, 0.65); border-radius: 16px; padding: 14px;
+      background: rgba(3, 4, 8, 0.97); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65); font-size: 13px;
     }
-    .toast strong { color: var(--cyan); display: block; margin-bottom: 4px; }
+    .toast strong { color: var(--sky); display: block; margin-bottom: 4px; }
 
     .footer-block { margin-top: 26px; text-align: center; color: var(--muted); font-size: 13px; }
     .account-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 auto 16px; }
     .account-slot { position: relative; }
     .account-link {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-      padding: 12px 8px; border-radius: 14px; border: 1px solid var(--line); background: #101624;
-      color: var(--text); text-decoration: none; font-size: 11px; font-weight: 700;
+      padding: 12px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--black);
+      color: var(--white); text-decoration: none; font-size: 11px; font-weight: 700;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .account-link svg { width: 24px; height: 24px; fill: currentColor; flex-shrink: 0; }
 
     .owner-edit-btn {
       display: none; position: absolute; top: -7px; right: -7px; width: 26px; height: 26px;
-      border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25); background: #f59e0b;
-      color: #090d16; font-size: 13px; font-weight: 900; cursor: pointer; z-index: 5;
+      border-radius: 999px; border: 1px solid var(--white); background: var(--red);
+      color: var(--white); font-size: 13px; font-weight: 900; cursor: pointer; z-index: 5;
     }
     body.owner-mode .owner-edit-btn { display: grid; place-items: center; }
 
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.72);
+      display: none; position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.78);
       align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: min(100%, 440px); border: 1px solid var(--line); border-radius: 18px;
-      padding: 20px; background: #0f1523; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      padding: 20px; background: var(--black); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
     }
 
-    .admin-contacts {
-      margin: 0 auto 16px; padding: 12px; border-radius: 14px; border: 1px solid var(--line);
-      background: #0d121d; text-align: left; font-size: 12px; line-height: 1.65;
+    .contact-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 0 auto 16px;
     }
+    @media (max-width: 640px) {
+      .contact-cards-grid { grid-template-columns: 1fr; }
+    }
+    .contact-card {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(5, 8, 17, 0.94);
+      text-align: left;
+    }
+    .contact-role-head { font-size: 12px; font-weight: 900; color: var(--sky); text-transform: uppercase; letter-spacing: 0.04em; }
+    .contact-name { font-size: 13px; font-weight: 800; color: var(--white); margin-top: 4px; }
+    .contact-meta { font-size: 11px; color: var(--muted); word-break: break-word; margin-top: 3px; }
+    .contact-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
     .credits { line-height: 1.75; border-top: 1px solid var(--line); padding-top: 16px; }
-    .credits strong { color: var(--text); }
+    .credits strong { color: var(--white); }
     .sig-center { text-align: center; margin-top: 6px; letter-spacing: 0.14em; }
   </style>
 </head>
 <body>
-  <div class="live-bg"></div>
-  <div class="live-overlay"></div>
+  <div class="positive-live-bg" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
 
   <div class="wrap">
     <div class="top">
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <a class="pill-btn" href="index.html">← Akèy</a>
-        <span id="spaceBadge" style="font-size:12px;color:var(--cyan);font-weight:700;"></span>
+        <span id="spaceBadge" style="font-size:12px;color:var(--sky);font-weight:700;">GASON · MAJÈ (18+)</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="pill-btn active" id="tabRegister">Enskri</button>
@@ -306,8 +369,41 @@
         <h1>Enskripsyon Manm</h1>
         <p class="sub">PARABOL TD - MEET PEOPLE</p>
 
+        <div class="live-banner">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M8 13.5c1.1 1.6 2.5 2.5 4 2.5s2.9-.9 4-2.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="9" cy="10" r="1.4" fill="#38bdf8"/>
+            <circle cx="15" cy="10" r="1.4" fill="#38bdf8"/>
+          </svg>
+          <div><strong style="color:var(--sky);">Espas Pozitif Aktif:</strong> Chwazi sèks ou ak kategori laj ou, apre sa konfime kòd la lè w peze Enskri.</div>
+        </div>
+
+        <div class="rules-box" aria-label="Règ disiplinè platfòm nan">
+          <strong>3 Règ Disiplinè Ofisyèl</strong>
+          <ol>
+            <li><strong>Verifikasyon Idantite & Kòd Sèks:</strong> Chak manm dwe mete vrè enfòmasyon l (foto dyagonal, non/surnom, vil, nimewo/imèl) epi valide kòd sèks li (8 chif pou gason, 5 chif pou fi). Pa gen doub kont.</li>
+            <li><strong>Respè, Sekirite & Kontwòl Laj:</strong> Pa gen ensilt, menas, arasman, spam ni pataj kontni ki pa nan kategori laj ou chwazi a (Mineur 0–17 / Majè 18+).</li>
+            <li><strong>Chèn Kòmandman & Anti-Kou d'Eta:</strong> Pwopriyetè a (<strong>PARABOL TD</strong>) gen dènye mo a; admin yo (<strong>DADOU ᵀᴹ</strong> & <strong>ROOS10X TD</strong>) ka apwouve oswa rejte rekri yo, men okenn admin pa ka retire yon lòt admin san l pa pèdi plas li imedyatman.</li>
+          </ol>
+        </div>
+
         <form id="registerForm">
-          <label for="nickname">Surnom *</label>
+          <div class="choice-box">
+            <label style="margin-top:0;">Sèks (o chwa) *</label>
+            <div class="row-2">
+              <button type="button" class="choice-btn active-sex" data-sex="male">Gason (Garçon)</button>
+              <button type="button" class="choice-btn" data-sex="female">Fi (Fille)</button>
+            </div>
+
+            <label>Kategori Laj (o chwa) *</label>
+            <div class="row-2">
+              <button type="button" class="choice-btn" data-age="minor">Mineur (0–17)</button>
+              <button type="button" class="choice-btn active-age" data-age="adult">Majè (18+)</button>
+            </div>
+          </div>
+
+          <label for="nickname">Surnom / Non konplè *</label>
           <input id="nickname" name="nickname" required placeholder="Ekzanp: PARABOL TD">
 
           <label for="country">Peyi / Nasyonalite + Kòd *</label>
@@ -325,46 +421,19 @@
           <label for="email">Adrès Imèl (obligatwa) *</label>
           <input id="email" name="email" type="email" required placeholder="non@gmail.com">
 
-          <div class="verify-card">
-            <label class="link-toggle">
-              <input id="linkedToggle" type="checkbox" checked>
-              <span>Imèl la ak nimewo WhatsApp la lye (si yo pa lye, w ap verifye tou de 5 chif apa).</span>
-            </label>
-
-            <div>
-              <div style="font-size:12px;color:var(--cyan);font-weight:700;">1. Verifikasyon WhatsApp (5 chif)</div>
-              <div class="otp-row">
-                <button type="button" class="btn-sm btn-wa" id="sendWaOtpBtn">Voye kòd sou WA</button>
-                <input id="waOtpInput" class="otp-input" maxlength="5" inputmode="numeric" placeholder="00000">
-                <button type="button" class="btn-sm btn-check" id="checkWaOtpBtn">Verifye WA</button>
-              </div>
-              <div id="waOtpStatus" class="badge-warn">Kòd poko verifye.</div>
-            </div>
-
-            <div id="emailVerifyBlock" style="display:none;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,0.16);">
-              <div style="font-size:12px;color:#facc15;font-weight:700;">2. Verifikasyon Imèl / Kont apa (5 chif sou WA)</div>
-              <div class="otp-row">
-                <button type="button" class="btn-sm btn-wa" id="sendEmailOtpBtn">Voye 2e kòd sou WA</button>
-                <input id="emailOtpInput" class="otp-input" maxlength="5" inputmode="numeric" placeholder="00000">
-                <button type="button" class="btn-sm btn-check" id="checkEmailOtpBtn">Verifye Imèl</button>
-              </div>
-              <div id="emailOtpStatus" class="badge-warn">Dezyèm kòd la poko verifye.</div>
+          <div class="diagonal-photo-box">
+            <label for="photoInput" style="margin-top:0;">Ajoute foto w (fòm dyagonal) *</label>
+            <div class="diagonal-photo-inner">
+              <input id="photoInput" type="file" accept="image/*" required style="flex:1 1 180px;">
+              <img id="photoPreview" class="photo-preview" alt="Apèprèsi foto manm nan">
             </div>
           </div>
 
-          <label for="city">Vil / Komin / Zòn *</label>
+          <label for="city">Vil / Komin / Zòn / Adrès *</label>
           <input id="city" name="city" required placeholder="Carrefour, P-au-P">
 
-          <label>Sèks *</label>
-          <div class="row-2">
-            <button type="button" class="choice-btn active-sex" data-sex="male">Gason (Garçon)</button>
-            <button type="button" class="choice-btn" data-sex="female">Fi (Fille)</button>
-          </div>
-
-          <label>Kategori Laj *</label>
-          <div class="row-2">
-            <button type="button" class="choice-btn" data-age="minor">Mineur (0–17)</button>
-            <button type="button" class="choice-btn active-age" data-age="adult">Majè (18+)</button>
+          <div class="rules-box" style="margin-top:14px;margin-bottom:8px;">
+            <strong>Kondisyon Aksè & Konfòmite:</strong> Lè w soumèt, ou aksepte 3 règ disiplinè ki anwo yo ak verifikasyon kòd ki koresponn ak sèks ou chwazi a.
           </div>
 
           <label class="agree">
@@ -372,25 +441,24 @@
             <span>Mwen li epi mwen aksepte règ ak kondisyon platfòm PARABOL TD - MEET PEOPLE la.</span>
           </label>
 
-          <button class="submit-btn" type="submit" id="submitBtn" disabled>
-            Verifye 5 chif la anvan w enskri
-          </button>
+          <button class="submit-btn" type="submit" id="submitBtn">Enskri</button>
         </form>
 
-        <div id="statusBox" class="status-box">
-          <div id="statusMsg"></div>
+        <div id="verifyModalCard" class="verify-modal-card">
+          <div id="verifyTitle" style="font-size:14px;font-weight:800;color:var(--sky);">
+            Konfime nimewo w & kòd verifikasyon an
+          </div>
+          <div id="verifySummary" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
+          <div class="otp-row">
+            <button type="button" class="btn-sm btn-wa" id="sendWaCodeBtn">Voye sou WA</button>
+            <a class="btn-sm btn-check" id="sendEmailCodeBtn" href="mailto:">Voye sou Imèl</a>
+            <input id="genderCodeInput" class="otp-input" maxlength="8" inputmode="numeric" placeholder="Antre kòd">
+            <button type="button" class="btn-sm btn-check" id="confirmVerifyBtn">Konfime & Voye</button>
+          </div>
+          <div id="genderCodeStatus" class="badge-warn">Antre kòd ki koresponn ak sèks ou chwazi a.</div>
         </div>
 
-        <div id="helpAlert" class="help-alert" role="alert">
-          <strong style="color:#fbbf24;">⚠️ Pwoblèm / Tantativ pa bon? Kontakte sipò dirèk:</strong>
-          <div>Imèl: <strong>delvajhonkerry095@gmail.com</strong></div>
-          <div>Nimewo: <strong>+509 43376185 / 48399025</strong></div>
-          <div class="help-actions">
-            <a class="btn-sm btn-wa" href="https://wa.me/50943376185?text=Bonjou%20PARABOL%20TD%2C%20mwen%20rankontre%20yon%20difikilte%20sou%20enskripsyon%20an." target="_blank" rel="noopener noreferrer">WhatsApp 43376185</a>
-            <a class="btn-sm btn-wa" href="https://wa.me/50948399025?text=Bonjou%20PARABOL%20TD%2C%20mwen%20rankontre%20yon%20difikilte%20sou%20enskripsyon%20an." target="_blank" rel="noopener noreferrer">WhatsApp 48399025</a>
-            <a class="btn-sm btn-check" href="mailto:delvajhonkerry095@gmail.com?subject=Difikilte%20PARABOL%20TD%20-%20MEET%20PEOPLE">Voye Imèl</a>
-          </div>
-        </div>
+        <div id="statusBox" class="status-box"><div id="statusMsg"></div></div>
       </div>
     </section>
 
@@ -399,66 +467,22 @@
         <h2>Idantifikasyon</h2>
         <p class="sub">Chwazi wòl ou epi antre kòd aksè a.</p>
         <select id="adminSelect" style="margin-bottom:10px;">
-          <option value="PARABOL TD (Pwopriyetè)" data-role="owner">👑 PARABOL TD — Pwopriyetè</option>
-          <option value="DADOU ᵀᴹ" data-role="admin">🛡️ DADOU ᵀᴹ — Admin</option>
-          <option value="ROOS10X TD" data-role="admin">🛡️ ROOS10X TD — Admin</option>
+          <option value="PARABOL TD (Pwopriyetè)" data-key="owner">PARABOL TD — Pwopriyetè</option>
+          <option value="DADOU ᵀᴹ" data-key="dadou">DADOU ᵀᴹ — Vis-Pwopriyetè (Kòd: 198212)</option>
+          <option value="ROOS10X TD" data-key="roos">ROOS10X TD — Sekretè (Kòd: 198212)</option>
         </select>
         <input id="passInput" type="password" placeholder="Kòd aksè" style="margin-bottom:10px;">
         <button type="button" id="unlockBtn" class="btn-sm approve" style="width:100%;justify-content:center;">Antre</button>
-        <div id="lockErr" style="color:#f87171;font-size:12px;margin-top:8px;"></div>
+        <div id="lockErr" style="color:var(--red);font-size:12px;margin-top:8px;"></div>
       </div>
 
       <div id="dashPanel" class="panel" style="display:none;">
         <div class="toolbar">
           <div>
             <h2 style="text-align:left;">Lis Demann Manm</h2>
-            <div id="activeAdminBanner" style="font-size:12px;color:var(--cyan);"></div>
+            <div id="activeAdminBanner" style="font-size:12px;color:var(--sky);"></div>
           </div>
           <button type="button" id="refreshBtn" class="pill-btn">Rafrechi</button>
         </div>
 
-        <div class="stats">
-          <div class="stat"><span style="font-size:12px;color:var(--muted);">An atant</span><strong id="cntPending">0</strong></div>
-          <div class="stat"><span style="font-size:12px;color:var(--muted);">Apwouve</span><strong id="cntApproved">0</strong></div>
-          <div class="stat"><span style="font-size:12px;color:var(--muted);">Rejte</span><strong id="cntRejected">0</strong></div>
-        </div>
-
-        <div id="waLinksEditor" class="wa-links-editor">
-          <div style="font-size:13px;font-weight:800;color:var(--cyan);margin-bottom:8px;">
-            ⚙️ Modifye Lyen Chèn & Gwoup WhatsApp (Pwopriyetè)
-          </div>
-          <label for="cfgChannelUrl" style="margin-top:6px;">Lyen Chèn WhatsApp (PARABOL TD - MEET PEOPLE)</label>
-          <input id="cfgChannelUrl" type="url" placeholder="https://whatsapp.com/channel/...">
-
-          <label for="cfgMinorUrl" style="margin-top:8px;">Lyen Gwoup MINOR (0–17)</label>
-          <input id="cfgMinorUrl" type="url" placeholder="https://chat.whatsapp.com/...">
-
-          <label for="cfgAdultUrl" style="margin-top:8px;">Lyen Gwoup ADULT (18+)</label>
-          <input id="cfgAdultUrl" type="url" placeholder="https://chat.whatsapp.com/...">
-
-          <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
-            <button type="button" class="btn-sm approve" id="saveWaLinksBtn">Anrejistre lyen yo</button>
-            <span id="waLinksSavedMsg" style="font-size:12px;color:#4ade80;"></span>
-          </div>
-        </div>
-
-        <div class="toolbar">
-          <div class="filters">
-            <button type="button" class="pill-btn active" data-filter="all">Tout</button>
-            <button type="button" class="pill-btn" data-filter="pending">An atant</button>
-            <button type="button" class="pill-btn" data-filter="approved">Apwouve</button>
-            <button type="button" class="pill-btn" data-filter="rejected">Rejte</button>
-          </div>
-          <input id="searchInput" type="search" placeholder="Chèche surnom, imèl, WA..." style="max-width:240px;">
-        </div>
-
-        <div id="membersList">Ap chaje...</div>
-      </div>
-    </section>
-
-    <footer class="footer-block narrow">
-      <div class="account-grid" id="accountGrid"></div>
-      <div class="admin-contacts" id="adminContacts"></div>
-      <div class="credits">
-        <div>👑 Pwopriyetè (Propriétaire): <strong>𝐏𝐀𝐑𝐀𝐁𝐎𝐋 𝐓𝐃</strong></div>
-        <div>🛡️ Administratè yo (Admins): <strong>𝑫𝑨𝑫𝑶𝑼 ᵀᴹ — 𝑹𝑶𝑶𝑺10𝑿 𝐓𝐃</stron
+        <div c
